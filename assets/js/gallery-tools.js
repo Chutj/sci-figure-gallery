@@ -17,14 +17,19 @@
   const categoryGroup = name => figureTypes.has(name) ? 'type' : 'focus';
   const terms = value => String(value || '').toLocaleLowerCase('en').trim().split(/\s+/).filter(Boolean);
   const contains = (value, query) => terms(query).every(term => String(value || '').toLocaleLowerCase('en').includes(term));
+  const referencePattern = /^(?:(Extended Data|Supplementary)\s+)?fig(?:ure)?\.?\s*(s)?(\d+)(.*)$/i;
+  const searchParameters = ['q', 'type', 'focus', 'sort', 'title', 'author', 'doi', 'journal', 'year', 'panel', 'color', 'method'];
+
   // Presentation only: retain the reviewed source reference and its panel case.
   // Never infer panel letters from a journal name or a positional description.
   function formatFigureReference(value) {
     const original = String(value || '').trim();
-    const match = original.match(/^fig(?:ure)?\.?\s*(\d+)(.*)$/i);
+    const match = original.match(referencePattern);
     if (!match) return original;
-    const base = `Fig. ${match[1]}`;
-    const suffix = match[2].trim().replace(/^[·:]\s*/, '').replace(/^\(\s*/, '').replace(/\s*\)$/, '');
+    const [, group, supplement, number, remaining] = match;
+    const base = group?.toLowerCase() === 'extended data' ? `Extended Data Fig. ${number}`
+      : group ? `Supplementary Fig. S${number}` : `Fig. ${supplement ? 'S' : ''}${number}`;
+    const suffix = remaining.trim().replace(/^[·:]\s*/, '').replace(/^\(\s*/, '').replace(/\s*\)$/, '');
     if (!suffix || /^(?:full\s+figure|complete|all)(?:\b|$)/i.test(suffix)) return base;
     const handles = new Set(['aims','bars','budget','changes','curves','density','distributions','histograms','importance','key','left','leftmaps','lower','lowermaps','map','map_callouts','maps','middle','photo','photos','plot','points','regional','rest','right','rightmaps','sections','series','stats','summary','trajectories','uppermaps','violin','violins']);
     if (handles.has(suffix.toLowerCase())
@@ -48,12 +53,28 @@
     const panels = suffix.match(new RegExp(`^(${letter}(?:\\s*(?:[, +&]\\s*)${letter})*)(?=$|[\\s_)])`));
     if (panels) {
       const compact = panels[1].replace(/\s+/g, '').replace(/[—−-]/g, '–').replace(/[+&]/g, ',');
-      return base + compact;
+      const annotation = suffix.match(/(?:\(|·)\s*(map inset|matrix|sankey diagram)$/i)?.[1].toLowerCase();
+      return annotation ? base + compact + ' · ' + annotation[0].toUpperCase() + annotation.slice(1) : base + compact;
     }
     // Known source-library descriptors are not part of the figure citation.
     if (/^(?:(?:left|right|top|bottom|central)\s+)?(?:maps?|regions?|region locator|global|area curve|ecosystem pies|box-plot panels)\b/i.test(suffix)) return base;
     // Preserve unfamiliar references rather than silently inventing a panel set.
     return original;
+  }
+
+  function inPaperOrder(figures) {
+    const compare = new Intl.Collator('en', {numeric: true, sensitivity: 'base'});
+    const position = figure => {
+      const match = formatFigureReference(figure.figure).match(referencePattern);
+      if (!match) return {figure, group: 3, number: 0, panel: '', excerpt: ''};
+      const [, group, supplement, number, tail] = match;
+      const [panel, excerpt = ''] = tail.trim().split(' · ');
+      const kind = group?.toLowerCase() === 'extended data' ? 1 : group || supplement ? 2 : 0;
+      return {figure, group: kind, number: Number(number), panel, excerpt};
+    };
+    return figures.map(position).sort((a, b) =>
+      a.group - b.group || a.number - b.number || compare.compare(a.panel, b.panel)
+      || compare.compare(a.excerpt, b.excerpt)).map(row => row.figure);
   }
   function fields(figure) {
     // The compact index carries only searchable text, not full notes or rights.
@@ -111,6 +132,26 @@
       return contains(values[key], value);
     });
   }
+
+  function facetResults(figures, query, advanced, type, focus) {
+    const records = [], typeCounts = new Map([['', 0]]), focusCounts = new Map([['', 0]]);
+    const tally = (counts, value) => counts.set(value, (counts.get(value) || 0) + 1);
+    for (const figure of figures) {
+      if (!matches(figure, query, '', advanced)) continue;
+      const labels = new Set(browsingCategories(figure));
+      const hasType = !type || labels.has(type);
+      const hasFocus = !focus || labels.has(focus);
+      if (hasType && hasFocus) records.push(figure);
+      if (hasFocus) tally(typeCounts, '');
+      if (hasType) tally(focusCounts, '');
+      for (const value of labels) {
+        if (categoryGroup(value) === 'type') {
+          if (hasFocus) tally(typeCounts, value);
+        } else if (hasType) tally(focusCounts, value);
+      }
+    }
+    return {records, typeCounts, focusCounts};
+  }
   function creditSegments(value) {
     const source = String(value || ''), parts = [];
     let position = 0;
@@ -136,6 +177,20 @@
     const url = new URL(href);
     if (id == null) url.searchParams.delete('figure');
     else url.searchParams.set('figure', String(id));
+    return url.href;
+  }
+
+  function readSearch(href) {
+    const {searchParams} = new URL(href);
+    return Object.fromEntries(searchParameters.map(key => [key, searchParams.get(key) || '']));
+  }
+  function searchURL(href, values = {}) {
+    const url = new URL(href);
+    for (const key of searchParameters) {
+      const value = String(values[key] ?? '').trim();
+      if (value && (key !== 'sort' || value !== 'library')) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
     return url.href;
   }
   function resolveFigureLink(href, records) {
@@ -194,5 +249,7 @@
     }
     return selected.map(rgb => '#'+rgb.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase());
   }
-  return {sections, browsingCategories, categoryGroup, formatFigureReference, fields, expandSearchIndex, matches, creditSegments, figureURL, resolveFigureLink, batch, createDetailLoader, recordedColors, sampleColors};
+  return {sections, browsingCategories, categoryGroup, formatFigureReference, inPaperOrder, fields,
+    expandSearchIndex, matches, facetResults, creditSegments, figureURL, readSearch, searchURL,
+    resolveFigureLink, batch, createDetailLoader, recordedColors, sampleColors};
 });

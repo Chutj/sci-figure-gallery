@@ -38,19 +38,14 @@
     figuresByPaper.get(doi).push(figure);
   }
   const paperDOI = doiKey(new URL(window.location.href).searchParams.get('paper'));
-  const browseFigures = paperDOI ? figuresByPaper.get(paperDOI) || [] : figures;
+  const browseFigures = paperDOI ? tools.inPaperOrder(figuresByPaper.get(paperDOI) || []) : figures;
   function paperURL(doi) {
-    const url = new URL(window.location.href);
+    const url = new URL(tools.searchURL(window.location.href));
     url.searchParams.delete('figure');
     if (doi) url.searchParams.set('paper', doi);
     else url.searchParams.delete('paper');
     url.hash = '';
     return url.href;
-  }
-  if (paperDOI) {
-    document.getElementById('gallery-paper-doi').textContent = paperDOI;
-    document.getElementById('gallery-clear-paper').href = paperURL('');
-    document.getElementById('gallery-paper-filter').hidden = false;
   }
   document.body.classList.add('gallery-page');
   const query = document.getElementById('gallery-query');
@@ -74,7 +69,28 @@
   advancedToggle?.addEventListener('click', () => setAdvancedOpen(!advancedPanel.open));
   advancedPanel.addEventListener('toggle', () => advancedToggle?.setAttribute('aria-expanded', String(advancedPanel.open)));
   const advancedInputs = [...advancedPanel.querySelectorAll('[data-search-field]')];
-  const searchControls = [query, category, focus, sort, ...advancedInputs];
+  const searchControls = [['q', query], ['type', category], ['focus', focus], ['sort', sort],
+    ...advancedInputs.map(input => [input.dataset.searchField === 'figure' ? 'panel' : input.dataset.searchField, input])];
+  const searchValues = () => Object.fromEntries(searchControls.map(([key, control]) => [key, control.value.trim()]));
+  function updateSearchURL() {
+    const next = tools.searchURL(window.location.href, searchValues());
+    if (next !== window.location.href) window.history.replaceState(window.history.state, '', next);
+  }
+  function restoreSearch() {
+    const values = tools.readSearch(window.location.href);
+    let changed = false;
+    for (const [key, control] of searchControls) {
+      let value = values[key];
+      if (control.options && ![...control.options].some(option => option.value === value)) {
+        value = control === sort ? 'library' : '';
+      }
+      if (control.value === value) continue;
+      control.value = value;
+      changed = true;
+    }
+    if (changed && advancedInputs.some(input => input.value.trim())) setAdvancedOpen(true);
+    return changed;
+  }
   const filters = document.getElementById('gallery-filters');
   const filtersToggle = document.getElementById('gallery-filters-toggle');
   function setFiltersOpen(open) {
@@ -91,8 +107,10 @@
   const detailBody = dialog.querySelector('.detail-body');
   const linkStatus = document.getElementById('gallery-link-status');
   const copyLink = document.getElementById('detail-copy-link');
+  const copySearch = document.getElementById('gallery-copy-search');
+  const copySearchStatus = document.getElementById('gallery-copy-search-status');
   const shareStatus = document.getElementById('detail-share-status');
-  let shareTimer;
+  let shareTimer, searchCopyTimer;
   function showShareStatus(message) {
     if (!shareStatus) return;
     window.clearTimeout(shareTimer);
@@ -111,18 +129,11 @@
     return next;
   }
   function updateFigureURL(figure) {
+    updateSearchURL();
     const next = tools.figureURL(window.location.href, figure.id);
     if (next === window.location.href) return;
     const state = clearDetailHistory(window.history.state);
-    state[historyKey] = {
-      owner: historyOwner,
-      figure: figure.id,
-      search: {
-        values: Object.fromEntries(searchControls.map(control => [control.id, control.value])),
-        filtersOpen: filtersToggle?.getAttribute('aria-expanded') === 'true',
-        advancedOpen: advancedPanel.open,
-      },
-    };
+    state[historyKey] = {owner: historyOwner, figure: figure.id};
     window.history.pushState(state, '', next);
   }
   function requestClose() {
@@ -142,20 +153,37 @@
       if (!dialog.open || pendingFigure?.id !== link.figure.id) openFigure(link.figure, cardButtons.get(link.figure.id), false);
     } else if (dialog.open) dialog.close();
   }
-  window.addEventListener('popstate', syncFigureFromURL);
+  window.addEventListener('popstate', () => {
+    if (restoreSearch()) renderNow();
+    syncFigureFromURL();
+  });
+  async function writeLinkToClipboard(href) {
+    try {
+      await navigator.clipboard.writeText(href);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   copyLink?.addEventListener('click', async () => {
     const figure = pendingFigure;
     if (!figure || !dialog.open) return;
     const request = detailRequest;
     const link = tools.figureURL(window.location.href, figure.id);
-    let message = 'Link copied.';
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(link);
-    } catch {
-      message = 'Copy from address bar.';
-    }
+    const message = await writeLinkToClipboard(link) ? 'Link copied.' : 'Copy from address bar.';
     if (dialog.open && detailRequest === request) showShareStatus(message);
+  });
+  copySearch.addEventListener('click', async () => {
+    const link = tools.figureURL(window.location.href, null);
+    const copied = await writeLinkToClipboard(link);
+    if (link !== tools.figureURL(window.location.href, null)) return;
+    clearTimeout(searchCopyTimer);
+    copySearch.textContent = copied ? 'Copied' : 'Copy from address bar';
+    copySearchStatus.textContent = copied ? 'Results link copied.' : 'Copy the results link from the address bar.';
+    searchCopyTimer = setTimeout(() => {
+      copySearch.textContent = 'Copy link';
+      copySearchStatus.textContent = '';
+    }, 3000);
   });
   let matches = [], shown = 0, searchTimer, detailRequest = 0, detailController, pendingFigure;
   let opener, activeFigure, zoom = 1, pendingLayout = 0;
@@ -166,13 +194,36 @@
     const source = meta(figure);
     return labels.length ? source + ': ' + labels.join(' · ') : source;
   }
+  if (paperDOI) {
+    const firstFigure = browseFigures[0];
+    const doi = document.getElementById('gallery-paper-doi');
+    doi.textContent = paperDOI;
+    doi.href = `https://doi.org/${paperDOI}`;
+    document.getElementById('gallery-clear-paper').href = paperURL('');
+    document.getElementById('gallery-paper-filter').hidden = false;
+    sort.options[0].textContent = 'Figure order';
+    if (firstFigure) {
+      text('gallery-paper-meta', [firstFigure.journal, firstFigure.year].filter(Boolean).join(' · ') + ' · ');
+      if (firstFigure.paper) text('gallery-paper-title', firstFigure.paper);
+      else loadDetail(firstFigure).then(figure => {
+        if (figure.paper) text('gallery-paper-title', figure.paper);
+      }).catch(() => {});
+    }
+  }
   const categories = [...new Set(browseFigures.flatMap(f => tools.browsingCategories(f)))].sort();
   categories.forEach(name => {
     const option = document.createElement('option');
     option.value = name;
-    option.textContent = `${name} (${browseFigures.filter(f => f.categories.includes(name)).length})`;
+    option.textContent = name;
     (tools.categoryGroup(name) === 'type' ? category : focus).append(option);
   });
+  function updateFacet(select, counts, allLabel) {
+    for (const option of select.options) {
+      const total = counts.get(option.value) || 0;
+      option.textContent = `${option.value || allLabel} (${total})`;
+      option.disabled = Boolean(option.value && option.value !== select.value && !total);
+    }
+  }
   function layout() {
     pendingLayout = 0;
     const style = getComputedStyle(grid);
@@ -462,6 +513,7 @@
     const advanced = Object.fromEntries(advancedInputs.map(input => [input.dataset.searchField, input.value]));
     const active = advancedInputs.filter(input => input.value.trim()).length;
     text('gallery-advanced-active', active ? ` (${active})` : '');
+    copySearch.hidden = !paperDOI && !query.value.trim() && !category.value && !focus.value && sort.value === 'library' && !active;
     if (filtersToggle) {
       const selected = [category.value, focus.value, sort.value !== 'library' ? sort.value : ''].filter(Boolean).length;
       filtersToggle.textContent = selected ? `Filters (${selected})` : 'Filters';
@@ -476,7 +528,10 @@
     }
     grid.removeAttribute('aria-busy');
     if (more) more.disabled = false;
-    matches = browseFigures.filter(figure => tools.matches(figure, query.value, category.value, advanced, focus.value));
+    const facets = tools.facetResults(browseFigures, query.value, advanced, category.value, focus.value);
+    matches = facets.records;
+    updateFacet(category, facets.typeCounts, 'All types');
+    updateFacet(focus, facets.focusCounts, 'Any focus');
     if (sort.value === 'title') matches.sort((a, b) => a.title.localeCompare(b.title, 'en'));
     if (sort.value === 'newest') matches.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || a.title.localeCompare(b.title, 'en'));
     [...grid.children].forEach(card => resizeObserver?.unobserve(card));
@@ -523,15 +578,21 @@
   }
   more?.addEventListener('click', appendBatch);
   function renderNow() { clearTimeout(searchTimer); render(); }
-  function scheduleRender() { clearTimeout(searchTimer); searchTimer = setTimeout(render, 120); }
+  function updateSearch() { updateSearchURL(); renderNow(); }
+  function scheduleRender() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(updateSearch, 120);
+  }
   document.getElementById('gallery-search-retry').addEventListener('click', renderNow);
-  query.addEventListener('input', scheduleRender); category.addEventListener('change', renderNow); focus.addEventListener('change', renderNow); sort.addEventListener('change', renderNow);
-  advancedInputs.forEach(input => input.addEventListener('input', scheduleRender));
+  for (const [, control] of searchControls) {
+    if (control.options) control.addEventListener('change', updateSearch);
+    else control.addEventListener('input', scheduleRender);
+  }
   document.getElementById('gallery-reset').addEventListener('click', () => {
     if (paperDOI) { window.location.assign(paperURL('')); return; }
     query.value = ''; category.value = ''; focus.value = ''; sort.value = 'library';
     advancedInputs.forEach(input => { input.value = ''; }); setAdvancedOpen(false);
-    setFiltersOpen(false); renderNow(); query.focus();
+    setFiltersOpen(false); updateSearch(); query.focus();
   });
   document.getElementById('zoom-fit').addEventListener('click', fitImage);
   document.getElementById('zoom-actual').addEventListener('click', () => setZoom(1));
@@ -560,18 +621,7 @@
     if (opener?.isConnected) opener.focus();
   });
   window.addEventListener('resize', () => { if (dialog.open) fitImage(); });
-  // A return from the paper results may reload this history entry.
-  const previousSearch = window.history.state?.[historyKey]?.search;
-  if (previousSearch) {
-    for (const control of searchControls) {
-      const value = previousSearch.values?.[control.id];
-      if (typeof value !== 'string') continue;
-      if (control.tagName === 'SELECT' && ![...control.options].some(option => option.value === value)) continue;
-      control.value = value;
-    }
-    setFiltersOpen(previousSearch.filtersOpen === true);
-    setAdvancedOpen(previousSearch.advancedOpen === true);
-  }
+  restoreSearch();
   render();
   syncFigureFromURL();
 })();

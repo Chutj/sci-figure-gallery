@@ -25919,6 +25919,426 @@
       "id": "fig-8af1248b7c7358349417742afe52b201",
       "sha256": "8c64837d543442223dbdf8ca9022725adec28b765722af2a3749b3381f2f6fa1",
       "url": "https://chutj.github.io/figures/approved/ae4f8d0b6544db8d42f217594d5eb60a43f9e263304cddd75d9949b2d5bcd732/figure-640.webp"
+    },
+    {
+      "id": "fig-93da7da2a6f9553d84a425c2091387b7",
+      "sha256": "6eb33bfb4c508657e05fb94c929387ead63114bcb152c92c3432090b16f50b8c",
+      "url": "https://chutj.github.io/figures/approved/6eb33bfb4c508657e05fb94c929387ead63114bcb152c92c3432090b16f50b8c/figure.png"
+    },
+    {
+      "id": "fig-93da7da2a6f9553d84a425c2091387b7",
+      "sha256": "012f02b67292558784b82e8af200f6344d0a7e5c190985b29f335a4c92fbba30",
+      "url": "https://chutj.github.io/figures/approved/6eb33bfb4c508657e05fb94c929387ead63114bcb152c92c3432090b16f50b8c/figure-320.webp"
+    },
+    {
+      "id": "fig-93da7da2a6f9553d84a425c2091387b7",
+      "sha256": "6c921bf3d192edaec438f930d11e2f149da974b786fb113a19cccfc0e344a6fb",
+      "url": "https://chutj.github.io/figures/approved/6eb33bfb4c508657e05fb94c929387ead63114bcb152c92c3432090b16f50b8c/figure-640.webp"
+    },
+    {
+      "id": "fig-93da7da2a6f9553d84a425c2091387b7",
+      "sha256": "e6c4cff1c76c0a0cf63d192542fdf5107173297e71ff83a1ab168b9f239b6bf2",
+      "url": "https://chutj.github.io/figures/approved/6eb33bfb4c508657e05fb94c929387ead63114bcb152c92c3432090b16f50b8c/shared-legend.png"
+    },
+    {
+      "id": "fig-cf8e7e24e3dd5b90879f2c4e3e476ca9",
+      "sha256": "d6aa35a38825055518ec01d09099ff2cf4454876f647dade076743c4d900766f",
+      "url": "https://chutj.github.io/figures/approved/d6aa35a38825055518ec01d09099ff2cf4454876f647dade076743c4d900766f/figure.png"
+    },
+    {
+      "id": "fig-cf8e7e24e3dd5b90879f2c4e3e476ca9",
+      "sha256": "dca294277d4dd6d6e94eb9e3a7da195b69b6f189f83db288daeec098251ef1ad",
+      "url": "https://chutj.github.io/figures/approved/d6aa35a38825055518ec01d09099ff2cf4454876f647dade076743c4d900766f/figure-320.webp"
+    },
+    {
+      "id": "fig-cf8e7e24e3dd5b90879f2c4e3e476ca9",
+      "sha256": "fc89681ec609b6105a1350aa34296522d2c387e37a741728c42b9e14048adb94",
+      "url": "https://chutj.github.io/figures/approved/d6aa35a38825055518ec01d09099ff2cf4454876f647dade076743c4d900766f/figure-640.webp"
+    },
+    {
+      "id": "fig-cf8e7e24e3dd5b90879f2c4e3e476ca9",
+      "sha256": "33a008f6e95433159ccb44bf9c2e9f41dc190cfe81ddb4c9d0c1df7f708e5403",
+      "url": "https://chutj.github.io/figures/approved/d6aa35a38825055518ec01d09099ff2cf4454876f647dade076743c4d900766f/shared-legend.png"
+    },
+    {
+      "id": "fig-1df9ee7646bc549f8479505d4af04e25",
+      "sha256": "5afb65d368ec1d0551a1be0aeea56fbbb8100e94d99ba7cf8633a4489ea40833",
+      "url": "https://chutj.github.io/figures/approved/5afb65d368ec1d0551a1be0aeea56fbbb8100e94d99ba7cf8633a4489ea40833/figure.png"
+    },
+    {
+      "id": "fig-1df9ee7646bc549f8479505d4af04e25",
+      "sha256": "73e78fa930d61945092ec75def27b627ae8d1d92a0a4879c34137eb5671b2d44",
+      "url": "https://chutj.github.io/figures/approved/5afb65d368ec1d0551a1be0aeea56fbbb8100e94d99ba7cf8633a4489ea40833/figure-320.webp"
+    },
+    {
+      "id": "fig-1df9ee7646bc549f8479505d4af04e25",
+      "sha256": "3b7f774c469ec75a3010f843c1e6b7eedf6c2035efa9c14418567eabbc9792fa",
+      "url": "https://chutj.github.io/figures/approved/5afb65d368ec1d0551a1be0aeea56fbbb8100e94d99ba7cf8633a4489ea40833/figure-640.webp"
+    },
+    {
+      "id": "fig-361d7bb32ca850a1abe11da98b39c48c",
+      "sha256": "3122804ecd024c3539a5e9d3d1f2a199ea937b213d09e7358ad3abf0d91559b4",
+      "url": "https://chutj.github.io/figures/approved/3122804ecd024c3539a5e9d3d1f2a199ea937b213d09e7358ad3abf0d91559b4/figure.png"
+    },
+    {
+      "id": "fig-361d7bb32ca850a1abe11da98b39c48c",
+      "sha256": "a63b8a150732e24099b6b105d4f926619e4849c4a04e35f23fdfa47dc3257d8d",
+      "url": "https://chutj.github.io/figures/approved/3122804ecd024c3539a5e9d3d1f2a199ea937b213d09e7358ad3abf0d91559b4/figure-320.webp"
+    },
+    {
+      "id": "fig-361d7bb32ca850a1abe11da98b39c48c",
+      "sha256": "6d7419997909c2f09167b171df31c3acf985c5ba8e55eceead130b829d15fbad",
+      "url": "https://chutj.github.io/figures/approved/3122804ecd024c3539a5e9d3d1f2a199ea937b213d09e7358ad3abf0d91559b4/figure-640.webp"
+    },
+    {
+      "id": "fig-371ff08b0eba5bdfa2fd424e31d5d26d",
+      "sha256": "cb8bdf1ad062ce1b22f4e1db9249b139bab44086ba88cf7cfe1f539f5b8d0313",
+      "url": "https://chutj.github.io/figures/approved/cb8bdf1ad062ce1b22f4e1db9249b139bab44086ba88cf7cfe1f539f5b8d0313/figure.png"
+    },
+    {
+      "id": "fig-371ff08b0eba5bdfa2fd424e31d5d26d",
+      "sha256": "51d31924ef83c16a017a3080d906f99f2cfdb7b74fdc100bffb95536fed53b50",
+      "url": "https://chutj.github.io/figures/approved/cb8bdf1ad062ce1b22f4e1db9249b139bab44086ba88cf7cfe1f539f5b8d0313/figure-320.webp"
+    },
+    {
+      "id": "fig-371ff08b0eba5bdfa2fd424e31d5d26d",
+      "sha256": "746d25af0edca582f0431dee44945d64d008be9f801eb25b9b63f82e98a328fc",
+      "url": "https://chutj.github.io/figures/approved/cb8bdf1ad062ce1b22f4e1db9249b139bab44086ba88cf7cfe1f539f5b8d0313/figure-640.webp"
+    },
+    {
+      "id": "fig-371ff08b0eba5bdfa2fd424e31d5d26d",
+      "sha256": "29df990d45bb97ab396982e3cafb14613d21c2fdd15fb9d49bb0931d83fbb2a9",
+      "url": "https://chutj.github.io/figures/approved/cb8bdf1ad062ce1b22f4e1db9249b139bab44086ba88cf7cfe1f539f5b8d0313/shared-legend.png"
+    },
+    {
+      "id": "fig-8492c441929b5b87a5d56ec107179453",
+      "sha256": "3f17ddcfe331a6de3bfa0a6e38a50a835631d6cfe40512263b574db1db0377c6",
+      "url": "https://chutj.github.io/figures/approved/3f17ddcfe331a6de3bfa0a6e38a50a835631d6cfe40512263b574db1db0377c6/figure.png"
+    },
+    {
+      "id": "fig-8492c441929b5b87a5d56ec107179453",
+      "sha256": "515188c1cd77f9d1256920cf6a5d5161e1cc281b387d651304753ef38159d617",
+      "url": "https://chutj.github.io/figures/approved/3f17ddcfe331a6de3bfa0a6e38a50a835631d6cfe40512263b574db1db0377c6/figure-320.webp"
+    },
+    {
+      "id": "fig-8492c441929b5b87a5d56ec107179453",
+      "sha256": "e48332951998668f472047e69492ecbaeda388847f9ab9f11bb1d53bdda91061",
+      "url": "https://chutj.github.io/figures/approved/3f17ddcfe331a6de3bfa0a6e38a50a835631d6cfe40512263b574db1db0377c6/figure-640.webp"
+    },
+    {
+      "id": "fig-8f77156b64965b99959950b688d8f17c",
+      "sha256": "68e01c1075f9e68d971cc6e4ac4ab7ce83645a1170c3b9a14a0eb994345ffab7",
+      "url": "https://chutj.github.io/figures/approved/68e01c1075f9e68d971cc6e4ac4ab7ce83645a1170c3b9a14a0eb994345ffab7/figure.png"
+    },
+    {
+      "id": "fig-8f77156b64965b99959950b688d8f17c",
+      "sha256": "adf93af9053caf8c7ea5b51073c2533884abcd907c7c1b62b30eb6b03c790d49",
+      "url": "https://chutj.github.io/figures/approved/68e01c1075f9e68d971cc6e4ac4ab7ce83645a1170c3b9a14a0eb994345ffab7/figure-320.webp"
+    },
+    {
+      "id": "fig-8f77156b64965b99959950b688d8f17c",
+      "sha256": "8fd457f97c1829f58e6be47cd5e409b8f15443ccd0e6119990e3e5e6a4e33c56",
+      "url": "https://chutj.github.io/figures/approved/68e01c1075f9e68d971cc6e4ac4ab7ce83645a1170c3b9a14a0eb994345ffab7/figure-640.webp"
+    },
+    {
+      "id": "fig-be0690bb8b7d5284b45cfae43333fd84",
+      "sha256": "023574ff29342128fa57769860af6df66ed3644e0c3c49f976296e6fb678a273",
+      "url": "https://chutj.github.io/figures/approved/023574ff29342128fa57769860af6df66ed3644e0c3c49f976296e6fb678a273/figure.png"
+    },
+    {
+      "id": "fig-be0690bb8b7d5284b45cfae43333fd84",
+      "sha256": "8a1becd07ee9ac19a76371888f80ddd1660d45d7b0ff389f6c315fa43d9bdcdb",
+      "url": "https://chutj.github.io/figures/approved/023574ff29342128fa57769860af6df66ed3644e0c3c49f976296e6fb678a273/figure-320.webp"
+    },
+    {
+      "id": "fig-be0690bb8b7d5284b45cfae43333fd84",
+      "sha256": "a60ec8327d356600143bfbecc792fb5ace0a04b3b9cf23c30fb0d95280df345a",
+      "url": "https://chutj.github.io/figures/approved/023574ff29342128fa57769860af6df66ed3644e0c3c49f976296e6fb678a273/figure-640.webp"
+    },
+    {
+      "id": "fig-41a4bf6876f9535aa9f90b9b24264947",
+      "sha256": "9ead03808ae0efc09e13b3513cbf74a33e6ce10712d0ac91f9636b8fdf067d19",
+      "url": "https://chutj.github.io/figures/approved/9ead03808ae0efc09e13b3513cbf74a33e6ce10712d0ac91f9636b8fdf067d19/figure.png"
+    },
+    {
+      "id": "fig-41a4bf6876f9535aa9f90b9b24264947",
+      "sha256": "bcc196eaff7f6a274a6edcb9132d1bbf6872fc18412355929de47f8c59b92b2f",
+      "url": "https://chutj.github.io/figures/approved/9ead03808ae0efc09e13b3513cbf74a33e6ce10712d0ac91f9636b8fdf067d19/figure-320.webp"
+    },
+    {
+      "id": "fig-41a4bf6876f9535aa9f90b9b24264947",
+      "sha256": "305a9b2062c9c6fffb7dbeeedbdb83209e18931ce5e94caac1eb706db5233b7e",
+      "url": "https://chutj.github.io/figures/approved/9ead03808ae0efc09e13b3513cbf74a33e6ce10712d0ac91f9636b8fdf067d19/figure-640.webp"
+    },
+    {
+      "id": "fig-41a4bf6876f9535aa9f90b9b24264947",
+      "sha256": "c128d2fc6eefb8a587406d9db5ff1c319bb0fd34d3654930ad665128739a669e",
+      "url": "https://chutj.github.io/figures/approved/9ead03808ae0efc09e13b3513cbf74a33e6ce10712d0ac91f9636b8fdf067d19/shared-legend.png"
+    },
+    {
+      "id": "fig-b694effa860956398bf8b80ff9d03d03",
+      "sha256": "f5165a5105d769377c7e5118e5354079f5488e331e3f319c6a44e53846e15499",
+      "url": "https://chutj.github.io/figures/approved/f5165a5105d769377c7e5118e5354079f5488e331e3f319c6a44e53846e15499/figure.png"
+    },
+    {
+      "id": "fig-b694effa860956398bf8b80ff9d03d03",
+      "sha256": "b8386ac0415c1efc162699f2cd524dc4dfdc33b4ca2fb2fbea27da62e53390f7",
+      "url": "https://chutj.github.io/figures/approved/f5165a5105d769377c7e5118e5354079f5488e331e3f319c6a44e53846e15499/figure-320.webp"
+    },
+    {
+      "id": "fig-b694effa860956398bf8b80ff9d03d03",
+      "sha256": "e4596219e3d1ec2360c3a636f402df655be154baa580e86f875f9b43532a2185",
+      "url": "https://chutj.github.io/figures/approved/f5165a5105d769377c7e5118e5354079f5488e331e3f319c6a44e53846e15499/figure-640.webp"
+    },
+    {
+      "id": "fig-b694effa860956398bf8b80ff9d03d03",
+      "sha256": "c128d2fc6eefb8a587406d9db5ff1c319bb0fd34d3654930ad665128739a669e",
+      "url": "https://chutj.github.io/figures/approved/f5165a5105d769377c7e5118e5354079f5488e331e3f319c6a44e53846e15499/shared-legend.png"
+    },
+    {
+      "id": "fig-72345b87cbbd5f56901451011a4614e1",
+      "sha256": "10940d8ff64165cc3cb478d2fa1f45be0963a5a008d6443f469fa7a67b585ed0",
+      "url": "https://chutj.github.io/figures/approved/10940d8ff64165cc3cb478d2fa1f45be0963a5a008d6443f469fa7a67b585ed0/figure.png"
+    },
+    {
+      "id": "fig-72345b87cbbd5f56901451011a4614e1",
+      "sha256": "d539cc7cac532733d9520b1c51567134adf3cb5ad0b128f8e414b41de6db335e",
+      "url": "https://chutj.github.io/figures/approved/10940d8ff64165cc3cb478d2fa1f45be0963a5a008d6443f469fa7a67b585ed0/figure-320.webp"
+    },
+    {
+      "id": "fig-72345b87cbbd5f56901451011a4614e1",
+      "sha256": "9240960e78533bcc564da31d39401d4ed84492791c801d43e51f5e850e0cbeb3",
+      "url": "https://chutj.github.io/figures/approved/10940d8ff64165cc3cb478d2fa1f45be0963a5a008d6443f469fa7a67b585ed0/figure-640.webp"
+    },
+    {
+      "id": "fig-72345b87cbbd5f56901451011a4614e1",
+      "sha256": "c128d2fc6eefb8a587406d9db5ff1c319bb0fd34d3654930ad665128739a669e",
+      "url": "https://chutj.github.io/figures/approved/10940d8ff64165cc3cb478d2fa1f45be0963a5a008d6443f469fa7a67b585ed0/shared-legend.png"
+    },
+    {
+      "id": "fig-96ea23581e3956728c21676919bab021",
+      "sha256": "e49ce6067722a6662361cb74162b56eb8a9119952c707b78d2f1e13baddbe7fb",
+      "url": "https://chutj.github.io/figures/approved/e49ce6067722a6662361cb74162b56eb8a9119952c707b78d2f1e13baddbe7fb/figure.png"
+    },
+    {
+      "id": "fig-96ea23581e3956728c21676919bab021",
+      "sha256": "e477d62b7c953655aa10cabc136e45717bd8935cddc800df52ba00944d92938d",
+      "url": "https://chutj.github.io/figures/approved/e49ce6067722a6662361cb74162b56eb8a9119952c707b78d2f1e13baddbe7fb/figure-320.webp"
+    },
+    {
+      "id": "fig-96ea23581e3956728c21676919bab021",
+      "sha256": "11108e5c44b3c4d4339cdd3b348dbd7f39633b1440210539c1f3fd7aba14e163",
+      "url": "https://chutj.github.io/figures/approved/e49ce6067722a6662361cb74162b56eb8a9119952c707b78d2f1e13baddbe7fb/figure-640.webp"
+    },
+    {
+      "id": "fig-96ea23581e3956728c21676919bab021",
+      "sha256": "c128d2fc6eefb8a587406d9db5ff1c319bb0fd34d3654930ad665128739a669e",
+      "url": "https://chutj.github.io/figures/approved/e49ce6067722a6662361cb74162b56eb8a9119952c707b78d2f1e13baddbe7fb/shared-legend.png"
+    },
+    {
+      "id": "fig-c8876e867282567bb911c29813c06f0d",
+      "sha256": "e6bed0469f97ff00bdac9359e2b1805cc1f30a9b38daee70de170f46d9e474a7",
+      "url": "https://chutj.github.io/figures/approved/e6bed0469f97ff00bdac9359e2b1805cc1f30a9b38daee70de170f46d9e474a7/figure.png"
+    },
+    {
+      "id": "fig-c8876e867282567bb911c29813c06f0d",
+      "sha256": "e57cf6165a300d1bc8a5f327bfecefb6ecbd3c9d9b30b6570be95d6520e49681",
+      "url": "https://chutj.github.io/figures/approved/e6bed0469f97ff00bdac9359e2b1805cc1f30a9b38daee70de170f46d9e474a7/figure-320.webp"
+    },
+    {
+      "id": "fig-c8876e867282567bb911c29813c06f0d",
+      "sha256": "0f0e264442db81cab04f0b95db4b6c13c5e6050cdcfaeda1aa298a8a77800a05",
+      "url": "https://chutj.github.io/figures/approved/e6bed0469f97ff00bdac9359e2b1805cc1f30a9b38daee70de170f46d9e474a7/figure-640.webp"
+    },
+    {
+      "id": "fig-c8876e867282567bb911c29813c06f0d",
+      "sha256": "c128d2fc6eefb8a587406d9db5ff1c319bb0fd34d3654930ad665128739a669e",
+      "url": "https://chutj.github.io/figures/approved/e6bed0469f97ff00bdac9359e2b1805cc1f30a9b38daee70de170f46d9e474a7/shared-legend.png"
+    },
+    {
+      "id": "fig-54edd5b00b24507693f748b8db6eeff0",
+      "sha256": "04673ad23ddc1754f8cb09b582bac2b573dea80c331755442be116543af96c94",
+      "url": "https://chutj.github.io/figures/approved/04673ad23ddc1754f8cb09b582bac2b573dea80c331755442be116543af96c94/figure.png"
+    },
+    {
+      "id": "fig-54edd5b00b24507693f748b8db6eeff0",
+      "sha256": "f7e6a2dca7f9cb47c0d20ad6af4fd4c265f65e41a368d5de734d9dcc6f18d347",
+      "url": "https://chutj.github.io/figures/approved/04673ad23ddc1754f8cb09b582bac2b573dea80c331755442be116543af96c94/figure-320.webp"
+    },
+    {
+      "id": "fig-54edd5b00b24507693f748b8db6eeff0",
+      "sha256": "6ebfc4c341a605296ac1548077d236518a7a7d4e0668f94a2ebee1bb80c47a41",
+      "url": "https://chutj.github.io/figures/approved/04673ad23ddc1754f8cb09b582bac2b573dea80c331755442be116543af96c94/figure-640.webp"
+    },
+    {
+      "id": "fig-54edd5b00b24507693f748b8db6eeff0",
+      "sha256": "c128d2fc6eefb8a587406d9db5ff1c319bb0fd34d3654930ad665128739a669e",
+      "url": "https://chutj.github.io/figures/approved/04673ad23ddc1754f8cb09b582bac2b573dea80c331755442be116543af96c94/shared-legend.png"
+    },
+    {
+      "id": "fig-01523332b0b45a088534425408b04006",
+      "sha256": "81e991918ed2cc14e2a5e5b8b72d89da915c7e4d9e0200d73fd74aa2f6ef7200",
+      "url": "https://chutj.github.io/figures/approved/81e991918ed2cc14e2a5e5b8b72d89da915c7e4d9e0200d73fd74aa2f6ef7200/figure.png"
+    },
+    {
+      "id": "fig-01523332b0b45a088534425408b04006",
+      "sha256": "4b0cafe84429196b61b562b6beedeaafdf23ba168d381dbe23409268d32a7a51",
+      "url": "https://chutj.github.io/figures/approved/81e991918ed2cc14e2a5e5b8b72d89da915c7e4d9e0200d73fd74aa2f6ef7200/figure-320.webp"
+    },
+    {
+      "id": "fig-01523332b0b45a088534425408b04006",
+      "sha256": "63ce70b1632c19b7e25b5862e73af7f039daf3968533842c23c2bc388fd3158e",
+      "url": "https://chutj.github.io/figures/approved/81e991918ed2cc14e2a5e5b8b72d89da915c7e4d9e0200d73fd74aa2f6ef7200/figure-640.webp"
+    },
+    {
+      "id": "fig-c71f7e2197965d158f8cda4945b772f8",
+      "sha256": "7432e0e1809a4041e6a08e84009ec24dad422a469f50d5c0960e266c7ae1b457",
+      "url": "https://chutj.github.io/figures/approved/7432e0e1809a4041e6a08e84009ec24dad422a469f50d5c0960e266c7ae1b457/figure.png"
+    },
+    {
+      "id": "fig-c71f7e2197965d158f8cda4945b772f8",
+      "sha256": "5463960bc54ce846d204bc1992c5aa1107c1103c6a3ac8ec2496896590d370f4",
+      "url": "https://chutj.github.io/figures/approved/7432e0e1809a4041e6a08e84009ec24dad422a469f50d5c0960e266c7ae1b457/figure-320.webp"
+    },
+    {
+      "id": "fig-c71f7e2197965d158f8cda4945b772f8",
+      "sha256": "272e81d4fbe4d6a4d3d261e10db8abeedc77fac944ae41e23ea1d728ae37c6e7",
+      "url": "https://chutj.github.io/figures/approved/7432e0e1809a4041e6a08e84009ec24dad422a469f50d5c0960e266c7ae1b457/figure-640.webp"
+    },
+    {
+      "id": "fig-7f1d9abc57a75afe80f551155d69b7fc",
+      "sha256": "fca99ec112b827c1af5cc598366fee165d7b9a4c33af47941eea18f1a5ac5455",
+      "url": "https://chutj.github.io/figures/approved/fca99ec112b827c1af5cc598366fee165d7b9a4c33af47941eea18f1a5ac5455/figure.png"
+    },
+    {
+      "id": "fig-7f1d9abc57a75afe80f551155d69b7fc",
+      "sha256": "012e8ca6952158067c217952f9f29f110f1c8213d258875a5efa132c0324ca39",
+      "url": "https://chutj.github.io/figures/approved/fca99ec112b827c1af5cc598366fee165d7b9a4c33af47941eea18f1a5ac5455/figure-320.webp"
+    },
+    {
+      "id": "fig-7f1d9abc57a75afe80f551155d69b7fc",
+      "sha256": "427f686f5388df799433ccc9e2270a222dbab1973dad427e0376e14db7928a7b",
+      "url": "https://chutj.github.io/figures/approved/fca99ec112b827c1af5cc598366fee165d7b9a4c33af47941eea18f1a5ac5455/figure-640.webp"
+    },
+    {
+      "id": "fig-16ec72243deb51988ad6bbce02c4f03f",
+      "sha256": "e9046c6778d6ed000973aa98e9d8b96e3b278202a61ee9ed64af4ca0a9f59ce6",
+      "url": "https://chutj.github.io/figures/approved/e9046c6778d6ed000973aa98e9d8b96e3b278202a61ee9ed64af4ca0a9f59ce6/figure.png"
+    },
+    {
+      "id": "fig-16ec72243deb51988ad6bbce02c4f03f",
+      "sha256": "9347ff36f7db21ffd16583f6449f24c03ea1ac5627bc4c8d55f084d01ff4a393",
+      "url": "https://chutj.github.io/figures/approved/e9046c6778d6ed000973aa98e9d8b96e3b278202a61ee9ed64af4ca0a9f59ce6/figure-320.webp"
+    },
+    {
+      "id": "fig-16ec72243deb51988ad6bbce02c4f03f",
+      "sha256": "cfae4b30f448fc3c0a0709d0b09ff3557ff1c6ac738aed84df6694404ea9fc8e",
+      "url": "https://chutj.github.io/figures/approved/e9046c6778d6ed000973aa98e9d8b96e3b278202a61ee9ed64af4ca0a9f59ce6/figure-640.webp"
+    },
+    {
+      "id": "fig-edca50919c3d53afbc712fa4619917dc",
+      "sha256": "951e0906ae0cc0e4b7aa2345504f5d9a82ce62b7cc85d9fbdac24e0887dbde94",
+      "url": "https://chutj.github.io/figures/approved/951e0906ae0cc0e4b7aa2345504f5d9a82ce62b7cc85d9fbdac24e0887dbde94/figure.png"
+    },
+    {
+      "id": "fig-edca50919c3d53afbc712fa4619917dc",
+      "sha256": "a9db06c9a5dac304b3af1d72dd83bb89f3dcf43b0ca14a510f644c3fc417bfc2",
+      "url": "https://chutj.github.io/figures/approved/951e0906ae0cc0e4b7aa2345504f5d9a82ce62b7cc85d9fbdac24e0887dbde94/figure-320.webp"
+    },
+    {
+      "id": "fig-edca50919c3d53afbc712fa4619917dc",
+      "sha256": "3599ac9f6cb010fa0d7b4e844aa13ada9a8d288567fdb2c9aea83a33ae993f5f",
+      "url": "https://chutj.github.io/figures/approved/951e0906ae0cc0e4b7aa2345504f5d9a82ce62b7cc85d9fbdac24e0887dbde94/figure-640.webp"
+    },
+    {
+      "id": "fig-e16b1fc7c7075bdbbda5361bd52d8b32",
+      "sha256": "a38ffbb3db039a8df5041beabd65f5c527a6f6f827ab8ff2baa2119596d5ca13",
+      "url": "https://chutj.github.io/figures/approved/a38ffbb3db039a8df5041beabd65f5c527a6f6f827ab8ff2baa2119596d5ca13/figure.png"
+    },
+    {
+      "id": "fig-e16b1fc7c7075bdbbda5361bd52d8b32",
+      "sha256": "55459613c2cc22ea1046eb2cee5cdcd9506640a22bfe6cf02faa5faa8d0a232a",
+      "url": "https://chutj.github.io/figures/approved/a38ffbb3db039a8df5041beabd65f5c527a6f6f827ab8ff2baa2119596d5ca13/figure-320.webp"
+    },
+    {
+      "id": "fig-e16b1fc7c7075bdbbda5361bd52d8b32",
+      "sha256": "9a4c0aba33f006fd53ac5188b1580c231ad4d0bbedb8676803574ce8a3895a66",
+      "url": "https://chutj.github.io/figures/approved/a38ffbb3db039a8df5041beabd65f5c527a6f6f827ab8ff2baa2119596d5ca13/figure-640.webp"
+    },
+    {
+      "id": "fig-7b4dc98b55ed565f9f6e22bfc5bcfbfb",
+      "sha256": "05fdf9d996e2907187c82bc176d30c0898dd7fe7e3e60e0fd27d11ef1a6ba8cb",
+      "url": "https://chutj.github.io/figures/approved/05fdf9d996e2907187c82bc176d30c0898dd7fe7e3e60e0fd27d11ef1a6ba8cb/figure.png"
+    },
+    {
+      "id": "fig-7b4dc98b55ed565f9f6e22bfc5bcfbfb",
+      "sha256": "9aa50eb772a1740346d8a6d7b6e6cb4284f78b7d790503f22dbbfd6ab30fe3b6",
+      "url": "https://chutj.github.io/figures/approved/05fdf9d996e2907187c82bc176d30c0898dd7fe7e3e60e0fd27d11ef1a6ba8cb/figure-320.webp"
+    },
+    {
+      "id": "fig-7b4dc98b55ed565f9f6e22bfc5bcfbfb",
+      "sha256": "419b53e21fe13e494d76412df6cb7a78ed99b50bf7ffba72032ce42dc7a05dc0",
+      "url": "https://chutj.github.io/figures/approved/05fdf9d996e2907187c82bc176d30c0898dd7fe7e3e60e0fd27d11ef1a6ba8cb/figure-640.webp"
+    },
+    {
+      "id": "fig-982e21d7b9c553fbb2847e0873c01c28",
+      "sha256": "fdf785aa8844d0936e2feb0f9c61b1e84daea73921c45ce47c80ac365954435f",
+      "url": "https://chutj.github.io/figures/approved/fdf785aa8844d0936e2feb0f9c61b1e84daea73921c45ce47c80ac365954435f/figure.png"
+    },
+    {
+      "id": "fig-982e21d7b9c553fbb2847e0873c01c28",
+      "sha256": "740ef53c5a3887583ade4dc6889f990d31a1f67edf38113baf87f2345725534b",
+      "url": "https://chutj.github.io/figures/approved/fdf785aa8844d0936e2feb0f9c61b1e84daea73921c45ce47c80ac365954435f/figure-320.webp"
+    },
+    {
+      "id": "fig-982e21d7b9c553fbb2847e0873c01c28",
+      "sha256": "202bb749ea0802124ca413947108ea3dced8e84d3bb44037c969bb903cdb5585",
+      "url": "https://chutj.github.io/figures/approved/fdf785aa8844d0936e2feb0f9c61b1e84daea73921c45ce47c80ac365954435f/figure-640.webp"
+    },
+    {
+      "id": "fig-c745064995815ad5b928892ee2bd09fe",
+      "sha256": "cd7f1a08977da07ce332f2ac3017417ded7856c13850de712089a0c8ea84a7e2",
+      "url": "https://chutj.github.io/figures/approved/cd7f1a08977da07ce332f2ac3017417ded7856c13850de712089a0c8ea84a7e2/figure.png"
+    },
+    {
+      "id": "fig-c745064995815ad5b928892ee2bd09fe",
+      "sha256": "09cf2bbe2703f70abfe22c97c8f5596e8f1d94f20ebb05e4335d84e02b99cb81",
+      "url": "https://chutj.github.io/figures/approved/cd7f1a08977da07ce332f2ac3017417ded7856c13850de712089a0c8ea84a7e2/figure-320.webp"
+    },
+    {
+      "id": "fig-c745064995815ad5b928892ee2bd09fe",
+      "sha256": "486833c1157d5b7a335299fba0c199dd0e8c697501d218de113026f55d4523fd",
+      "url": "https://chutj.github.io/figures/approved/cd7f1a08977da07ce332f2ac3017417ded7856c13850de712089a0c8ea84a7e2/figure-640.webp"
+    },
+    {
+      "id": "fig-2d6e023cabfe56509f913f2354285561",
+      "sha256": "0bf3d04cbdffc7e6f19b9817612ea5c8d8991b4fcb2794336f91c37a315a3d56",
+      "url": "https://chutj.github.io/figures/approved/0bf3d04cbdffc7e6f19b9817612ea5c8d8991b4fcb2794336f91c37a315a3d56/figure.png"
+    },
+    {
+      "id": "fig-2d6e023cabfe56509f913f2354285561",
+      "sha256": "a441ea5e6d48df183b2ba41d3c794aa090fb330cfd0ca5d9dd240b3d5f0f62c0",
+      "url": "https://chutj.github.io/figures/approved/0bf3d04cbdffc7e6f19b9817612ea5c8d8991b4fcb2794336f91c37a315a3d56/figure-320.webp"
+    },
+    {
+      "id": "fig-2d6e023cabfe56509f913f2354285561",
+      "sha256": "bca9b621fb018e094529d0aa4de31b65cd9e19a6e984ca9f6bd5944804a2c8ce",
+      "url": "https://chutj.github.io/figures/approved/0bf3d04cbdffc7e6f19b9817612ea5c8d8991b4fcb2794336f91c37a315a3d56/figure-640.webp"
+    },
+    {
+      "id": "fig-b733f844a7785f4b904b7f9a877f071c",
+      "sha256": "05fcff3f90eed0ddfb3ae222f38f47a23fa4eadbb35bb6189d05646a4d020abd",
+      "url": "https://chutj.github.io/figures/approved/05fcff3f90eed0ddfb3ae222f38f47a23fa4eadbb35bb6189d05646a4d020abd/figure.png"
+    },
+    {
+      "id": "fig-b733f844a7785f4b904b7f9a877f071c",
+      "sha256": "418c2ad971d07194165e3b1c3b22f72eddf818ac4c3e83462356afb65f3a3846",
+      "url": "https://chutj.github.io/figures/approved/05fcff3f90eed0ddfb3ae222f38f47a23fa4eadbb35bb6189d05646a4d020abd/figure-320.webp"
+    },
+    {
+      "id": "fig-b733f844a7785f4b904b7f9a877f071c",
+      "sha256": "1fece7a289ac81e6a9feee6199e9fd213d3f6f4f3d7fe2b12c0736c882324d2c",
+      "url": "https://chutj.github.io/figures/approved/05fcff3f90eed0ddfb3ae222f38f47a23fa4eadbb35bb6189d05646a4d020abd/figure-640.webp"
     }
   ],
   "schema_version": 1

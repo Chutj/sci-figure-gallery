@@ -65,8 +65,21 @@
         <label for="gallery-field-method">Method or visualization<input id="gallery-field-method" data-search-field="method" type="search" autocomplete="off" placeholder="Regression, SHAP, map…"></label>
       </div>
     </details>
-    <div class="gallery-results"><p id="gallery-count" role="status" aria-live="polite"></p>{{ partial "gallery/licensing.html" . }}</div>
-    <p id="gallery-paper-filter" class="gallery-muted" hidden>Paper DOI <span id="gallery-paper-doi"></span> · <a id="gallery-clear-paper">All figures</a></p>
+    <div class="gallery-results">
+      <div class="gallery-result-summary">
+        <p id="gallery-count" role="status" aria-live="polite"></p>
+        <button id="gallery-copy-search" type="button" title="Copy link to these results" hidden>Copy link</button>
+        <span id="gallery-copy-search-status" class="gallery-sr-only" role="status"></span>
+      </div>
+      {{ partial "gallery/licensing.html" . }}
+    </div>
+    <header id="gallery-paper-filter" class="gallery-paper-view" hidden>
+      <div>
+        <h2 id="gallery-paper-title">Figures from this paper</h2>
+        <p class="gallery-muted"><span id="gallery-paper-meta"></span><a id="gallery-paper-doi" target="_blank" rel="noopener"></a></p>
+      </div>
+      <a id="gallery-clear-paper">All figures</a>
+    </header>
     <p id="gallery-search-error" class="gallery-muted" hidden>Full-library search could not load. <button id="gallery-search-retry" type="button">Try again</button></p>
     <p id="gallery-link-status" class="gallery-muted" role="status" hidden></p>
     <div id="gallery-grid" class="gallery-grid"></div>

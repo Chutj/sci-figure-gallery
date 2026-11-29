@@ -1,7 +1,9 @@
 /* Synthetic fixtures only; no real rights decisions or original FIG writes. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {browsingCategories, categoryGroup, formatFigureReference, fields, matches, creditSegments, figureURL, resolveFigureLink, batch, createDetailLoader, recordedColors, sampleColors} = require('../assets/js/gallery-tools.js');
+const {browsingCategories, categoryGroup, formatFigureReference, fields, matches, creditSegments, figureURL,
+  resolveFigureLink, batch, createDetailLoader, recordedColors, sampleColors, facetResults, readSearch, searchURL,
+  inPaperOrder} = require('../assets/js/gallery-tools.js');
 const figure = {
   title:'Drought response', paper:'A synthetic research paper', author:'Jane Example',
   doi:'10.1234/test', journal:'Example Journal', year:2026, figure:'Fig. 2 a–b',
@@ -60,6 +62,48 @@ test('clearing both facets restores the full library, including focus-only figur
   assert.equal(filter('Maps','Color references').length,0);
   assert.equal(filter('','SHAP plots').length,1);
   assert.equal(filter('','').length,3);
+});
+
+test('each facet counts options under the other filter and the current text search', () => {
+  const rows = [
+    {...figure, categories: ['Maps', 'Model evaluation', 'Maps']},
+    {...figure, categories: ['Bar charts', 'Model evaluation']},
+    {...figure, categories: ['Maps', 'Multi-panel layouts']},
+    {...figure, year: 2025, categories: ['Maps', 'Model evaluation']},
+    {...figure, title: 'Other panel', sections: {}, categories: ['Maps', 'Model evaluation']},
+  ];
+  const results = facetResults(rows, 'drought', {year: '2026'}, 'Maps', 'Model evaluation');
+  assert.deepEqual(results.records, [rows[0]]);
+  assert.deepEqual([...results.typeCounts], [['', 2], ['Maps', 1], ['Bar charts', 1]]);
+  assert.deepEqual([...results.focusCounts], [['', 2], ['Model evaluation', 1], ['Multi-panel layouts', 1]]);
+  const none = facetResults(rows, 'drought', {year: '2026'}, 'Bar charts', 'Multi-panel layouts');
+  assert.deepEqual(none.records, []);
+  assert.equal(none.typeCounts.get('Maps'), 1);
+  assert.equal(none.focusCounts.get('Model evaluation'), 1);
+});
+
+test('search URLs round-trip the fields without changing paper and figure links', () => {
+  const href = 'https://example.test/gallery/?paper=10.1234%2Fstudy&figure=id-1&campaign=notes#top';
+  const filters = {q: ' bird & heat ', type: 'Maps', focus: 'Model evaluation', sort: 'newest',
+    author: 'Jiayu Wu', journal: 'Nature Communications', year: '2020–2026', panel: 'Fig. 2a',
+    title: 'Urban greening', method: 'Sensitivity', color: '#AABBCC', doi: '10.1234/study'};
+  const results = searchURL(href, filters);
+  assert.deepEqual(readSearch(results), {...filters, q: filters.q.trim()});
+  assert.equal(new URL(results).searchParams.get('figure'), 'id-1');
+  assert.equal(searchURL(results, {sort: 'library'}), href);
+  assert.equal(new URL(figureURL(results, null)).searchParams.get('panel'), 'Fig. 2a');
+});
+
+test('paper order keeps caption numbers, panels and separate excerpts in reading sequence', () => {
+  const rows = ['Fig. 10a', 'Fig. 3b (map inset)', 'Fig. 3b', 'Fig. 2a–c', 'Fig. 2d–f',
+    'Supplementary Fig. S10 Complete', 'Fig. S2', 'Fig. 1', 'Extended Data Fig. 1a', 'Other source']
+    .map(figure => ({figure}));
+  assert.equal(formatFigureReference(rows[1].figure), 'Fig. 3b · Map inset');
+  assert.equal(formatFigureReference('Fig. 6a (sankey diagram)'), 'Fig. 6a · Sankey diagram');
+  assert.equal(formatFigureReference(rows[5].figure), 'Supplementary Fig. S10');
+  assert.deepEqual(inPaperOrder(rows), [rows[7], rows[3], rows[4], rows[2], rows[1], rows[0],
+    rows[8], rows[6], rows[5], rows[9]]);
+  assert.equal(rows[0].figure, 'Fig. 10a');
 });
 test('field queries use AND across fields and terms, ignoring case', () => {
   assert.equal(matches(figure,'drought','Maps',{author:'JANE example',journal:'example',doi:'10.1234'}),true);
@@ -146,7 +190,7 @@ test('every current public reference can be formatted without touching approved 
   const before = JSON.stringify(records);
   for (const item of records) {
     const label = formatFigureReference(item.figure);
-    assert.match(label, /^Fig\. \d+(?:[a-zA-Z]\d*(?:–[a-zA-Z]\d*)?(?:,[a-zA-Z]\d*(?:–[a-zA-Z]\d*)?)*)?$/, item.figure);
+    assert.match(label, /^(?:(?:Extended Data|Supplementary) )?Fig\. S?\d+(?:[a-zA-Z]\d*(?:–[a-zA-Z]\d*)?(?:,[a-zA-Z]\d*(?:–[a-zA-Z]\d*)?)*)?(?: · (?:Map inset|Matrix|Sankey diagram))?$/, item.figure);
     assert.equal(formatFigureReference(label), label);
   }
   assert.equal(JSON.stringify(records), before);
