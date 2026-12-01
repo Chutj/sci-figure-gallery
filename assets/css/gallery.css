@@ -54,6 +54,10 @@ body.gallery-page .main{max-width:1180px;padding-top:calc(var(--gap)*.6)}
 #detail-original{font-size:14px;color:var(--secondary)}
 .detail-source{border-top:1px solid var(--border);margin-top:28px;padding-top:4px}
 .detail-paper-links{display:flex;flex-wrap:wrap;column-gap:16px;overflow-wrap:anywhere}
+.figure-palette-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 8px}
+.figure-palette-heading h3{min-width:0;margin:0}
+#figure-detail #detail-copy-palette{flex-shrink:0;min-width:124px;padding:8px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.figure-palette-values{width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--entry);color:var(--primary);font:inherit}
 .figure-palette{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
 #figure-detail .color-swatch{display:grid;gap:6px;justify-items:center;padding:8px;min-width:90px}
 .color-chip{display:block;width:100%;height:32px;border-radius:4px}
@@ -96,6 +100,7 @@ body.gallery-page .main{max-width:1180px;padding-top:calc(var(--gap)*.6)}
 .gallery-results{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 18px;margin:10px 0 14px}
 .gallery-result-summary{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;align-self:start;z-index:1;margin:4px 0;padding-inline-end:160px;pointer-events:none;font-size:14px;line-height:1.65}
 .gallery-result-summary #gallery-count{font-size:inherit;margin:0}
+#gallery-active-filters{display:none;grid-column:1/-1;grid-row:2;margin:2px 0 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 #gallery-copy-search{font:inherit;font-weight:600;cursor:pointer;pointer-events:auto;text-decoration:underline;text-underline-offset:3px}
 .gallery-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .gallery-results .gallery-licensing{grid-column:1/-1;grid-row:1;min-width:0;margin:0;font-size:13px;line-height:1.65}
@@ -155,6 +160,7 @@ body.gallery-page .main{max-width:1180px;padding-top:calc(var(--gap)*.6)}
 }
 @media(max-width:899px){
  .gallery-controls{grid-template-columns:minmax(0,1fr) auto auto;align-items:end}
+ #gallery-active-filters{display:block}
  .gallery-controls label:first-child{grid-column:auto}
  #gallery-filters-toggle{display:block;grid-column:2;grid-row:1}
  .gallery-advanced-action{grid-column:3;grid-row:1}

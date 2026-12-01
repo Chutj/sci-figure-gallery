@@ -57,7 +57,7 @@
       <div class="gallery-advanced-fields">
         <label for="gallery-field-title">Figure or paper title<input id="gallery-field-title" data-search-field="title" type="search" autocomplete="off"></label>
         <label for="gallery-field-author">Author<input id="gallery-field-author" data-search-field="author" type="search" autocomplete="off"></label>
-        <label for="gallery-field-doi">DOI<input id="gallery-field-doi" data-search-field="doi" type="search" autocomplete="off" placeholder="10.1038/…"></label>
+        <label for="gallery-field-doi">DOI<input id="gallery-field-doi" data-search-field="doi" type="search" autocomplete="off" placeholder="DOI or paper link"></label>
         <label for="gallery-field-journal">Journal<input id="gallery-field-journal" data-search-field="journal" type="search" autocomplete="off"></label>
         <label for="gallery-field-year">Year or range<input id="gallery-field-year" data-search-field="year" type="search" autocomplete="off" placeholder="2026 or 2020–2026"></label>
         <label for="gallery-field-figure">Figure or panel<input id="gallery-field-figure" data-search-field="figure" type="search" autocomplete="off" placeholder="Figure 2"></label>
@@ -72,6 +72,7 @@
         <span id="gallery-copy-search-status" class="gallery-sr-only" role="status"></span>
       </div>
       {{ partial "gallery/licensing.html" . }}
+      <p id="gallery-active-filters" class="gallery-muted" hidden></p>
     </div>
     <header id="gallery-paper-filter" class="gallery-paper-view" hidden>
       <div>

@@ -93,12 +93,22 @@
   }
   const filters = document.getElementById('gallery-filters');
   const filtersToggle = document.getElementById('gallery-filters-toggle');
-  function setFiltersOpen(open) {
-    filters?.classList.toggle('is-open', open);
-    filtersToggle?.setAttribute('aria-expanded', String(open));
+  const activeFilters = document.getElementById('gallery-active-filters');
+  function updateFilterSummary() {
+    const order = sort.value === 'library' ? '' : sort.selectedOptions[0]?.textContent;
+    const labels = [category.value, focus.value, order].filter(Boolean);
+    filtersToggle.textContent = labels.length ? `Filters (${labels.length})` : 'Filters';
+    activeFilters.textContent = labels.join(' · ');
+    activeFilters.hidden = !labels.length || filtersToggle.getAttribute('aria-expanded') === 'true';
   }
-  filtersToggle?.addEventListener('click', () => setFiltersOpen(filtersToggle.getAttribute('aria-expanded') !== 'true'));
+  function setFiltersOpen(open) {
+    filters.classList.toggle('is-open', open);
+    filtersToggle.setAttribute('aria-expanded', String(open));
+    updateFilterSummary();
+  }
+  filtersToggle.addEventListener('click', () => setFiltersOpen(filtersToggle.getAttribute('aria-expanded') !== 'true'));
   const paletteCache = new Map();
+  const paletteCopyLabel = 'Copy all colors';
   const loadDetail = tools.createDetailLoader(window.fetch.bind(window), window.location.href);
   const more = document.getElementById('gallery-more');
   const progress = document.getElementById('gallery-progress');
@@ -157,9 +167,9 @@
     if (restoreSearch()) renderNow();
     syncFigureFromURL();
   });
-  async function writeLinkToClipboard(href) {
+  async function writeToClipboard(text) {
     try {
-      await navigator.clipboard.writeText(href);
+      await navigator.clipboard.writeText(text);
       return true;
     } catch {
       return false;
@@ -170,12 +180,12 @@
     if (!figure || !dialog.open) return;
     const request = detailRequest;
     const link = tools.figureURL(window.location.href, figure.id);
-    const message = await writeLinkToClipboard(link) ? 'Link copied.' : 'Copy from address bar.';
+    const message = await writeToClipboard(link) ? 'Link copied.' : 'Copy from address bar.';
     if (dialog.open && detailRequest === request) showShareStatus(message);
   });
   copySearch.addEventListener('click', async () => {
     const link = tools.figureURL(window.location.href, null);
-    const copied = await writeLinkToClipboard(link);
+    const copied = await writeToClipboard(link);
     if (link !== tools.figureURL(window.location.href, null)) return;
     clearTimeout(searchCopyTimer);
     copySearch.textContent = copied ? 'Copied' : 'Copy from address bar';
@@ -282,6 +292,7 @@
       sourceNote = recorded.size ? 'Figure notes and approximate image samples.' : 'Image samples are approximate.';
     }
     text('detail-color-caption', colors.length ? `${sourceNote} Select a swatch to copy.` : emptyMessage);
+    document.getElementById('detail-copy-palette').hidden = !colors.length;
     palette.replaceChildren();
 
     colors.forEach(hex => {
@@ -303,13 +314,8 @@
       palette.append(button);
 
       button.addEventListener('click', async () => {
-        let message = `Copied ${hex}`;
-        try {
-          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-          await navigator.clipboard.writeText(hex);
-        } catch {
-          message = `Copy unavailable. HEX: ${hex}`;
-        }
+        const copied = await writeToClipboard(hex);
+        const message = copied ? `Copied ${hex}` : `Copy unavailable. HEX: ${hex}`;
         if (status?.isConnected) status.textContent = message;
       });
     });
@@ -433,6 +439,14 @@
       const p = document.createElement('p'); p.textContent = figure.sections[heading] || 'Not recorded in the source notes.';
       section.append(h3, p); notes.append(section);
       if (heading === 'Color & encoding') {
+        const paletteHeading = document.createElement('div'); paletteHeading.className = 'figure-palette-heading';
+        const copyPalette = document.createElement('button');
+        copyPalette.id = 'detail-copy-palette'; copyPalette.type = 'button'; copyPalette.hidden = true;
+        copyPalette.textContent = paletteCopyLabel; copyPalette.title = 'Copy all displayed HEX values';
+        const copyFeedback = document.createElement('span'); copyFeedback.className = 'gallery-sr-only';
+        copyFeedback.setAttribute('role', 'status');
+        paletteHeading.append(h3, copyPalette, copyFeedback);
+        section.prepend(paletteHeading);
         const palette = document.createElement('div'); palette.id = 'detail-palette'; palette.className = 'figure-palette';
         palette.setAttribute('role', 'group'); palette.setAttribute('aria-label', 'Copy figure colors');
         const caption = document.createElement('span');
@@ -445,7 +459,37 @@
         const feedback = document.createElement('p');
         feedback.className = 'gallery-muted';
         feedback.append(caption, ' ', status);
-        section.append(palette, feedback);
+        const manualCopy = document.createElement('input');
+        manualCopy.type = 'text'; manualCopy.readOnly = true; manualCopy.hidden = true;
+        manualCopy.className = 'figure-palette-values'; manualCopy.setAttribute('aria-label', 'Palette HEX values');
+        section.append(palette, feedback, manualCopy);
+
+        let copyTimer;
+        copyPalette.addEventListener('click', async () => {
+          const hexValues = [...palette.querySelectorAll('code')].map(code => code.textContent).join(', ');
+          if (!hexValues) return;
+          const copied = await writeToClipboard(hexValues);
+          if (!dialog.open || !copyPalette.isConnected) return;
+          clearTimeout(copyTimer);
+          if (copied) {
+            if (!manualCopy.hidden) status.textContent = '';
+            manualCopy.hidden = true;
+            copyPalette.textContent = 'Copied';
+            copyFeedback.textContent = 'All HEX values copied.';
+            copyTimer = setTimeout(() => {
+              copyPalette.textContent = paletteCopyLabel;
+              copyFeedback.textContent = '';
+            }, 3000);
+            return;
+          }
+          copyPalette.textContent = paletteCopyLabel;
+          copyFeedback.textContent = '';
+          status.textContent = 'Clipboard unavailable. Select and copy the HEX values below.';
+          manualCopy.value = hexValues;
+          manualCopy.hidden = false;
+          manualCopy.focus();
+          manualCopy.select();
+        });
         const legend = figure.legend;
         const legendPath = legend && safePath(legend.image);
         if (legendPath) {
@@ -514,10 +558,7 @@
     const active = advancedInputs.filter(input => input.value.trim()).length;
     text('gallery-advanced-active', active ? ` (${active})` : '');
     copySearch.hidden = !paperDOI && !query.value.trim() && !category.value && !focus.value && sort.value === 'library' && !active;
-    if (filtersToggle) {
-      const selected = [category.value, focus.value, sort.value !== 'library' ? sort.value : ''].filter(Boolean).length;
-      filtersToggle.textContent = selected ? `Filters (${selected})` : 'Filters';
-    }
+    updateFilterSummary();
     searchError.hidden = true;
     if (!searchLoaded && needsSearchIndex()) {
       count.textContent = 'Loading search…';

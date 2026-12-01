@@ -94,6 +94,25 @@ test('search URLs round-trip the fields without changing paper and figure links'
   assert.equal(new URL(figureURL(results, null)).searchParams.get('panel'), 'Fig. 2a');
 });
 
+test('paper links and bare DOIs find the same figures in both search controls', () => {
+  const paper = {...figure, doi: '10.1038/s41467-026-12345-6'};
+  const rows = [paper, {...figure, doi: '10.1073/pnas.2601234567'}];
+  const inputs = [
+    paper.doi,
+    ' https://doi.org/10.1038/S41467-026-12345-6?source=notes#Fig2 ',
+    'doi.org/10.1038%2Fs41467-026-12345-6',
+    'https://www.nature.com/articles/s41467-026-12345-6.pdf',
+  ];
+  for (const input of inputs) {
+    assert.deepEqual(facetResults(rows, input).records, [paper], input);
+    assert.deepEqual(facetResults(rows, '', {doi: input}).records, [paper], input);
+  }
+  assert.deepEqual(facetResults(rows, 'https://www.pnas.org/doi/full/10.1073/pnas.2601234567').records, [rows[1]]);
+  assert.deepEqual(facetResults(rows, 'drought response', {doi: 's41467'}).records, [paper]);
+  assert.deepEqual(facetResults(rows, 'https://example.org/article').records, []);
+  assert.deepEqual(facetResults(rows, 'https://doi.org/10.1038/%zz').records, []);
+});
+
 test('paper order keeps caption numbers, panels and separate excerpts in reading sequence', () => {
   const rows = ['Fig. 10a', 'Fig. 3b (map inset)', 'Fig. 3b', 'Fig. 2a–c', 'Fig. 2d–f',
     'Supplementary Fig. S10 Complete', 'Fig. S2', 'Fig. 1', 'Extended Data Fig. 1a', 'Other source']

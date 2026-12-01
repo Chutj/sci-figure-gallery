@@ -133,11 +133,34 @@
     });
   }
 
-  function facetResults(figures, query, advanced, type, focus) {
+  function normalizePaperLink(value) {
+    const input = String(value || '').trim();
+    const link = input.replace(/^(?=(?:(?:dx\.)?doi\.org|(?:www\.)?nature\.com)\/)/i, 'https://');
+    if (!/^https?:\/\/\S+$/i.test(link)) return input;
+
+    try {
+      const url = new URL(link);
+      const path = decodeURIComponent(url.pathname);
+      const embedded = path.match(/(?:^|\/)(10\.\d{4,9}\/\S+?)\/?$/i);
+      if (embedded) return embedded[1];
+      if (url.hostname === 'nature.com' || url.hostname === 'www.nature.com') {
+        // Nature article links omit the DOI prefix.
+        const article = path.match(/^\/articles\/([a-z\d][a-z\d.-]*?)(?:\.pdf)?\/?$/i);
+        if (article) return `10.1038/${article[1]}`;
+      }
+    } catch {
+      // Invalid URLs remain ordinary search text.
+    }
+    return input;
+  }
+
+  function facetResults(figures, query, advanced = {}, type, focus) {
+    const search = normalizePaperLink(query);
+    const advancedSearch = advanced.doi ? {...advanced, doi: normalizePaperLink(advanced.doi)} : advanced;
     const records = [], typeCounts = new Map([['', 0]]), focusCounts = new Map([['', 0]]);
     const tally = (counts, value) => counts.set(value, (counts.get(value) || 0) + 1);
     for (const figure of figures) {
-      if (!matches(figure, query, '', advanced)) continue;
+      if (!matches(figure, search, '', advancedSearch)) continue;
       const labels = new Set(browsingCategories(figure));
       const hasType = !type || labels.has(type);
       const hasFocus = !focus || labels.has(focus);
